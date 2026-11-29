@@ -44,6 +44,12 @@ describe("stripResumeParam", () => {
 });
 
 describe("isTrackablePath", () => {
+  test("skips the start page, which only redirects", () => {
+    expect(isTrackablePath("/")).toBe(false);
+    expect(isTrackablePath("/?va_resume=1")).toBe(false);
+    expect(isTrackablePath("/g/home")).toBe(true);
+  });
+
   test("skips the sign-in pages", () => {
     expect(isTrackablePath("/g/home/r/apple-cake")).toBe(true);
     expect(isTrackablePath("/login")).toBe(false);

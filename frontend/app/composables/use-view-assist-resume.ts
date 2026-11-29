@@ -62,9 +62,16 @@ export function stripResumeParam(fullPath: string): string {
   return `${path}${query ? `?${query}` : ""}${hash}`;
 }
 
-/** True for a page that is worth going back to. */
+/**
+ * True for a page that is worth going back to. The start page `/` is skipped: it only redirects to
+ * the default page.
+ */
 export function isTrackablePath(path: string): boolean {
-  return path.startsWith("/") && !SKIPPED_PREFIXES.some(prefix => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`));
+  const bare = path.split(/[?#]/)[0];
+  if (!path.startsWith("/") || bare === "/") {
+    return false;
+  }
+  return !SKIPPED_PREFIXES.some(prefix => bare === prefix || bare.startsWith(`${prefix}/`));
 }
 
 /** Reads the saved position. Returns null when there is none, it is damaged or it is too old. */
