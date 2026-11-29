@@ -25,7 +25,7 @@ permissions:
 
 env:
   # Keep this equal to the version in ha-app-local/config.yaml.
-  APP_VERSION: "3.30.0-cook.3"
+  APP_VERSION: "3.30.0-cook.4"
 
 jobs:
   build:
